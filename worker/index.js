@@ -263,6 +263,10 @@ export default {
 
     if (p.startsWith("/media/")) return serveMedia(p.slice("/media/".length), env);
 
+    // Google Search Console HTML-file verification: answer directly (no .html -> clean-URL redirect)
+    if (/^\/google[0-9a-f]+\.html$/.test(p))
+      return new Response("google-site-verification: " + p.slice(1), { headers: { "content-type": "text/html;charset=utf-8" } });
+
     // admin + api need a valid session
     if (p === "/admin" || p === "/admin/" || p.startsWith("/api/")) {
       const email = await verifySession(env, cookie(request, SESSION_COOKIE));
