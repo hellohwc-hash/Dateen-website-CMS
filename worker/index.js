@@ -280,7 +280,19 @@ export default {
     }
 
     // everything else = the static site, with editable bits filled from KV
-    const res = await env.ASSETS.fetch(request);
+    // html_handling is "none" (no .html -> clean-URL redirects, so canonical .html URLs return 200).
+    // Still serve "/" and clean URLs like "/festive" from their .html file.
+    let res = await env.ASSETS.fetch(request);
+    if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
+      let alt = null;
+      if (p.endsWith("/")) alt = p + "index.html";
+      else if (!/\.[a-z0-9]+$/i.test(p)) alt = p + ".html";
+      if (alt) {
+        const u = new URL(request.url); u.pathname = alt;
+        const r2 = await env.ASSETS.fetch(new Request(u.toString(), request));
+        if (r2.status === 200) res = r2;
+      }
+    }
     const ct = res.headers.get("content-type") || "";
     if (ct.includes("text/html")) {
       const [c, t] = await Promise.all([getContent(env), getTexts(env)]);
