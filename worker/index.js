@@ -264,7 +264,8 @@ export default {
     if (p.startsWith("/media/")) return serveMedia(p.slice("/media/".length), env);
 
     // Google Search Console HTML-file verification: answer directly (no .html -> clean-URL redirect)
-    if (/^\/google[0-9a-f]+\.html$/.test(p))
+    // (only exact known files — Google also probes a fake name and expects a 404)
+    if (["/googlead24f96ebad84be0.html"].includes(p))
       return new Response("google-site-verification: " + p.slice(1), { headers: { "content-type": "text/html;charset=utf-8" } });
 
     // admin + api need a valid session
