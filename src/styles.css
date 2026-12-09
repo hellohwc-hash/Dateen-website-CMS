@@ -1166,3 +1166,27 @@ summary::-webkit-details-marker { display: none; }
 .wa-float:hover{transform:scale(1.08)}
 .wa-float svg{width:30px;height:30px}
 @media(max-width:600px){.wa-float{right:14px;bottom:14px;width:50px;height:50px}.wa-float svg{width:27px;height:27px}}
+
+/* ---- festive / Christmas menu page ---- */
+.nav-links a.xm-link{color:var(--red);font-weight:700}
+.xm-banners{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:calc(100% - 48px);max-width:1200px;margin:30px auto 0}
+.xm-banners a{display:block;line-height:0;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.14)}
+.xm-banners img{width:100%;height:auto;display:block;transition:transform .4s ease}
+.xm-banners a:hover img{transform:scale(1.02)}
+.xm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.xm-card{background:#fff;border:1px solid #ece8e4;display:flex;flex-direction:column}
+.xm-img{position:relative;line-height:0}
+.xm-img img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.xm-tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;line-height:1.2;font-weight:600}
+.xm-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.xm-body h3{font-family:var(--display);font-size:22px;line-height:1.15;margin:0 0 12px}
+.xm-body ul{margin:0 0 18px;padding:0 0 0 18px;font-size:14px;line-height:1.55;color:#555;flex:1}
+.xm-body li{margin:0 0 4px}
+.xm-foot{display:flex;flex-direction:column;gap:12px;border-top:1px solid #eee;padding-top:14px}
+.xm-price{font-family:var(--display);font-size:28px;color:var(--red);font-weight:700}
+.xm-price span{font-size:14px;color:#888;font-weight:500}
+.xm-btn{justify-content:center;text-align:center}
+.xm-fine{font-size:12.5px;color:#888;margin-top:26px}
+.xm-banners.xm-home{margin:30px auto}
+@media (max-width:1080px){.xm-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.xm-grid{grid-template-columns:1fr}.xm-banners{grid-template-columns:1fr;width:calc(100% - 32px);margin-top:18px}}

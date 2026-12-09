@@ -12,6 +12,7 @@ const PAGES = [
   ["bungkus", "bungkus", "Bungkus Supply", "/bungkus.html"],
   ["vegetarian", "vegetarian", "Vegetarian Catering", "/vegetarian.html"],
   ["contact", "contact", "Contact", "/contact.html"],
+  ["festive", "festive", "Christmas Menu", "/festive.html"],
 ];
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", middot: "·", hellip: "…", times: "×" };
 function decode(s) {
