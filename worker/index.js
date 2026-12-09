@@ -258,6 +258,12 @@ export default {
     const url = new URL(request.url);
     const p = url.pathname;
 
+    // one canonical host: www.dateen.my -> dateen.my (301)
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (p === "/auth") return handleAuth(url, env);
     if (p === "/callback") return handleCallback(request, url, env);
 
