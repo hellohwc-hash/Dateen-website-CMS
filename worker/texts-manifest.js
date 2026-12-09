@@ -520,6 +520,7 @@ export const TEXTS = [{"k":"seo.home.title","page":"home","section":"SEO — Goo
 {"k":"festive.4","page":"festive","section":"Christmas Buffet","label":"Text in Title","def":"Christmas buffet,"},
 {"k":"festive.5","page":"festive","section":"Christmas Buffet","label":"Accent text","def":"from RM45/pax."},
 {"k":"festive.6","page":"festive","section":"Christmas Buffet","label":"Paragraph","def":"Four festive buffet sets for office parties, year-end gatherings and client celebrations. Halal, delivered and set up across Kuala Lumpur and Selangor."},
+{"k":"festive.200","page":"festive","section":"Christmas Buffet","label":"Link / button","def":"Download Christmas Menu (PDF)"},
 {"k":"festive.7","page":"festive","section":"Christmas Buffet","label":"Sub-title","def":"Christmas Buffet A"},
 {"k":"festive.8","page":"festive","section":"Christmas Buffet","label":"List item","def":"Mushroom Spaghetti Aglio Olio with Chili Flakes"},
 {"k":"festive.9","page":"festive","section":"Christmas Buffet","label":"List item","def":"Fresh Garden Salad with Sesame Dressing"},
