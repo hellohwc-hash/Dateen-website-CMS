@@ -7,13 +7,13 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const PAGES = [
   ["home", "index", "Home", "/"],
-  ["catering", "catering", "Catering Service", "/catering.html"],
-  ["bento", "bento-menu", "Bento Menu", "/bento-menu.html"],
-  ["bungkus", "bungkus", "Bungkus Supply", "/bungkus.html"],
-  ["vegetarian", "vegetarian", "Vegetarian Catering", "/vegetarian.html"],
-  ["contact", "contact", "Contact", "/contact.html"],
-  ["festive", "festive", "Christmas Menu", "/festive.html"],
-  ["cny", "cny", "CNY Menu", "/cny.html"],
+  ["catering", "catering", "Catering Service", "/catering"],
+  ["bento", "bento-menu", "Bento Menu", "/bento-menu"],
+  ["bungkus", "bungkus", "Bungkus Supply", "/bungkus"],
+  ["vegetarian", "vegetarian", "Vegetarian Catering", "/vegetarian"],
+  ["contact", "contact", "Contact", "/contact"],
+  ["festive", "festive", "Christmas Menu", "/festive"],
+  ["cny", "cny", "CNY Menu", "/cny"],
 ];
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", middot: "·", hellip: "…", times: "×" };
 function decode(s) {

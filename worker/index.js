@@ -295,6 +295,12 @@ export default {
     // everything else = the static site, with editable bits filled from KV
     // html_handling is "none" (no .html -> clean-URL redirects, so canonical .html URLs return 200).
     // Still serve "/" and clean URLs like "/festive" from their .html file.
+    // Clean URLs: /catering.html -> /catering, /index.html -> / (301, keeps query string)
+    if ((request.method === "GET" || request.method === "HEAD") && /\.html$/i.test(p)) {
+      const u = new URL(request.url);
+      u.pathname = p.replace(/(^|\/)index\.html$/i, "$1").replace(/\.html$/i, "");
+      return Response.redirect(u.toString(), 301);
+    }
     let res = await env.ASSETS.fetch(request);
     if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
       let alt = null;
