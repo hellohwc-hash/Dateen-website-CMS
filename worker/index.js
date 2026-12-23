@@ -141,7 +141,14 @@ function applySeo(html, texts, page, c, origin) {
   return html;
 }
 
+// Seasonal blocks: <!--UNTIL:YYYY-MM-DD-->...<!--/UNTIL--> show until that date starts (Malaysia time).
+const UNTIL = /<!--UNTIL:(\d{4}-\d{2}-\d{2})-->([\s\S]*?)<!--\/UNTIL-->/g;
+function applyUntil(html, now) {
+  return html.replace(UNTIL, (m, d, inner) => (now < Date.parse(d + "T00:00:00+08:00") ? inner : ""));
+}
+
 function renderHTML(html, c, texts, page, origin) {
+  html = applyUntil(html, Date.now());
   html = applySeo(html, texts || {}, page, c, origin || "https://dateen.my");
   html = applyTexts(html, texts || {});
   const map = tokenMap(c);

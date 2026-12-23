@@ -5,7 +5,7 @@
 const fs = require("fs"), path = require("path");
 const { parse } = require("parse5");
 const SRC = path.join(__dirname, "..", "src");
-const PAGES = [["index", "home"], ["catering", "catering"], ["bento-menu", "bento"], ["bungkus", "bungkus"], ["vegetarian", "vegetarian"], ["contact", "contact"], ["festive", "festive"]];
+const PAGES = [["index", "home"], ["catering", "catering"], ["bento-menu", "bento"], ["bungkus", "bungkus"], ["vegetarian", "vegetarian"], ["contact", "contact"], ["festive", "festive"], ["cny", "cny"]];
 const SKIP = new Set(["head", "script", "style", "svg", "nav", "noscript", "select", "option", "textarea", "title", "video", "iframe", "button"]);
 const INLINE_OK = (n) => {
   if (n.nodeName === "#text" || n.nodeName === "#comment" || n.nodeName === "br") return true;
